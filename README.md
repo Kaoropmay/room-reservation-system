@@ -23,7 +23,7 @@
 
 ```bash
 docker compose up -d
-
+```
 
 🚀 Backend (Server)
 
