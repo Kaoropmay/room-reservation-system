@@ -58,7 +58,7 @@ npm install
 npm run dev
 ```
 
-
+```bash
 📂 Project Structure (โดยสรุป)
 Room_reserve
 ├── docker-compose.yml
@@ -70,3 +70,4 @@ Room_reserve
     ├── src
     ├── package.json
     └── ...
+```
