@@ -28,36 +28,35 @@ docker compose up -d
 🚀 Backend (Server)
 
 เข้าไปที่โฟลเดอร์ server
-
+```bash
 cd server
-
+```
 
 ติดตั้ง dependencies
-
+```bash
 npm install
-
+```
 
 รัน server ในโหมด development
-
+```bash
 npm run dev
-
+```
 
 💻 Frontend (Client)
-
 เข้าไปที่โฟลเดอร์ client
-
+```bash
 cd client
-
+```
 
 ติดตั้ง dependencies
-
+```bash
 npm install
-
+```
 
 รัน frontend ในโหมด development
-
+```bash
 npm run dev
-
+```
 
 
 📂 Project Structure (โดยสรุป)
