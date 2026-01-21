@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Room_reserve
 
 ระบบจองห้อง (Room Reservation System)
@@ -71,3 +72,6 @@ Room_reserve
     ├── package.json
     └── ...
 ```
+=======
+# room-reservation-system
+>>>>>>> 2418b93edffaf9f8d98291e59ccd51ce2d8615a1
