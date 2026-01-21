@@ -86,19 +86,6 @@ CREATE TABLE bookings (
 );
 
 -- =============================================
--- Indexes
--- =============================================
-CREATE INDEX idx_users_email ON users(email);
-CREATE INDEX idx_users_role ON users(role);
-CREATE INDEX idx_rooms_type ON rooms(type);
-CREATE INDEX idx_rooms_building ON rooms(building);
-CREATE INDEX idx_bookings_user ON bookings(user_id);
-CREATE INDEX idx_bookings_room ON bookings(room_id);
-CREATE INDEX idx_bookings_date ON bookings(booking_date);
-CREATE INDEX idx_bookings_status ON bookings(status);
-CREATE INDEX idx_bookings_room_date ON bookings(room_id, booking_date);
-
--- =============================================
 -- Uploads Table (for file management)
 -- =============================================
 CREATE TABLE uploads (
@@ -114,6 +101,18 @@ CREATE TABLE uploads (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- =============================================
+-- Indexes (created after all tables)
+-- =============================================
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_rooms_type ON rooms(type);
+CREATE INDEX idx_rooms_building ON rooms(building);
+CREATE INDEX idx_bookings_user ON bookings(user_id);
+CREATE INDEX idx_bookings_room ON bookings(room_id);
+CREATE INDEX idx_bookings_date ON bookings(booking_date);
+CREATE INDEX idx_bookings_status ON bookings(status);
+CREATE INDEX idx_bookings_room_date ON bookings(room_id, booking_date);
 CREATE INDEX idx_uploads_filename ON uploads(filename);
 CREATE INDEX idx_uploads_type ON uploads(upload_type);
 

@@ -1,9 +1,53 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+
+// =============================================
+// Environment Variables Validation
+// =============================================
+const dbConfig = {
+    host: process.env.DB_HOST,
+    port: parseInt(process.env.DB_PORT, 10) || 5432,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
+};
+
+// Validate all required variables are present and are strings
+console.log('🔍 Validating database configuration...');
+const requiredVars = ['host', 'port', 'user', 'password', 'database'];
+const missingVars = requiredVars.filter(key => {
+    if (key === 'port') return false; // port has a default
+    if (!dbConfig[key]) {
+        console.error(`❌ Missing DB_${key.toUpperCase()} environment variable`);
+        return true;
+    }
+    if (typeof dbConfig[key] !== 'string') {
+        console.error(`❌ DB_${key.toUpperCase()} must be a string`);
+        return true;
+    }
+    return false;
+});
+
+if (missingVars.length > 0) {
+    console.error('❌ Database configuration is incomplete. Please check .env file.');
+    process.exit(1);
+}
+
+console.log('✅ Database configuration validated:');
+console.log(`   Host: ${dbConfig.host}`);
+console.log(`   Port: ${dbConfig.port}`);
+console.log(`   User: ${dbConfig.user}`);
+console.log(`   Database: ${dbConfig.database}`);
+console.log(`   Password: ${dbConfig.password ? '[SET]' : '[MISSING]'}`);
 
 // Create connection pool
 const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    host: dbConfig.host,
+    port: dbConfig.port,
+    user: dbConfig.user,
+    password: dbConfig.password,
+    database: dbConfig.database,
     ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
 });
 
